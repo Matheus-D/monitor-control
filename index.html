@@ -22,8 +22,12 @@
     <link rel="stylesheet" href="css/components/main-title.css">
     <link rel="stylesheet" href="css/components/main-header.css">
     <link rel="stylesheet" href="css/components/main-action.css">
+    <link rel="stylesheet" href="css/components/main-section.css">
+    <link rel="stylesheet" href="css/components/dashboard-section.css">
 
 
+    </head>
+    <body>
     <header class="main-header">
       <h1>
         <img src="img/logo_gruposc.png" alt="Logo da Empresa" class="logo-img">
@@ -33,11 +37,105 @@
       <nav>
         <a class="main-action" href="#dashboard-section" lang="en">DashBoard</a>
         <a class="main-action" href="#impressoras-section">Impressoras</a>
-        <a class="main-action" href="#tercerizado-section">Chamados Tercerizados </a>
-        <a class="main-action" href="#itsm-section">Chamados ITSM</a>
+        <a class="main-action" href="#tercerizado-section">Chamados</a>
+        <a class="main-action" href="#itsm-section">Tonners</a>
         
       </nav>
     </header>
+    <main>
+    <div>
+     <section class="seletor">
+     <button id="btn_dash" class="btn_dash" aria-controls="dashboard" aria-expanded="false">DashBoard</button>
+     <button id="btn_chamado" class="btn_chamado">Chamados</button>
+     <button id ="btn_tonners" class="btn_tonners">Tonners</button>
+     <button id ="btn_impressoras"class="btn_impressoras">Impressoras</button>
+     </section>
 
+    </div>
 
+    <div>
+      <section id="dashboard" class="dashboard-area is-hidden">
+       <div class="total_chamados">
+        <p>Total Histórico de Chamados</p>
+
+       </div>
+       
+        <div class="total_chamados">
+        <p>Média de atendimento</p>
+
+       </div>
+
+        <div class="total_chamados">
+        <p>Impressoras Paradas</p>
+
+       </div>
+
+        <div class="total_chamados">
+        <p>Chamados abertos nos últimos 7 dias</p>
+
+       </div>
+
+        <div class="total_chamados">
+        <p>Chamados abertos hoje</p>
+
+       </div>
+
+        <!-- ADICIONE ESTE GRÁFICO AQUI -->
+  <div class="grafico-container">
+    <h3>Chamados por Mês</h3>
+    <div class="grafico-barras">
+      <div class="barra-wrapper">
+        <div class="barra" style="height: 95%;" data-valor="95"></div>
+        <span class="label">jan/2025</span>
+      </div>
+      <div class="barra-wrapper">
+        <div class="barra" style="height: 100%;" data-valor="100"></div>
+        <span class="label">fev/2025</span>
+      </div>
+      <div class="barra-wrapper">
+        <div class="barra" style="height: 60%;" data-valor="60"></div>
+        <span class="label">mar/2025</span>
+      </div>
+      <div class="barra-wrapper">
+        <div class="barra" style="height: 90%;" data-valor="90"></div>
+        <span class="label">abr/2025</span>
+      </div>
+      <div class="barra-wrapper">
+
+      </div>
+    </div>
+  </div>
+  <div class="sn-container">
+     <h3>S/N Impressoras Paradas no Momento</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>CD</th>
+          <th>Chamado</th>
+          <th>Modelo</th>
+          <th>Dias em aberto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- futuro conteúdo -->
+      </tbody>
+    </table>
+  </div>
+  <div class="card-pizza">
+    <div class="donut" data-percent="0">
+        <span class="label">70%</span>
+    </div>
+    <p class="titulo-card">Disponibilidade Impressoras</p>
+    
+</div>
+      </section>
+    </div>
+
+</main>
+<footer>
+
+</footer>
+
+  <script src="js/script.js"></script>
+</body>
 </html>    

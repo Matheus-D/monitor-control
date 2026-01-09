@@ -1,8 +1,10 @@
 
+
+
 body {
   font-family: Arial, sans-serif;
   margin: 0;
-  background: #f8f9fa;
+  background-color: #a4afba;
   color: #333;
 }
 
@@ -10,7 +12,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #fff;
+  background: #a4afba;
   padding: 10px 20px;
   border-bottom: 1px solid #ddd;
 }

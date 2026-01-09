@@ -1,0 +1,189 @@
+.dashboard-area {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: space-around;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+  padding: 20px;
+}
+
+.dashboard-area.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+/* --- CARDS TOTAL CHAMADOS --- */
+.total_chamados {
+
+  color: white;
+  width: 120px;
+  min-width: 100px;
+  flex-shrink: 0;
+  min-height: 90px;
+  background-color: rgb(78, 78, 175);
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+  text-align: center;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 8px;
+  margin-top: 20px;
+}
+
+.total_chamados:hover {
+  transition: 0.3s;
+  background-color: rgb(39, 39, 88);
+}
+
+/* --- WRAPPER GRÁFICO + S/N --- */
+.grafico-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: 100%;
+  margin-top: 20px;
+  align-items: flex-start;
+}
+
+/* --- GRÁFICO --- */
+.grafico-container {
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+  flex: 1 1 450px;
+  min-width: 380px;
+}
+
+.grafico-barras {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 200px;
+  border-bottom: 2px solid #ddd;
+  padding: 0 10px;
+  gap: 15px;
+  position: relative;
+}
+
+.barra-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+  position: relative;
+  justify-content: flex-end;
+}
+
+.barra {
+  width: 100%;
+  max-width: 50px;
+  background-color: #4169E1;
+  border-radius: 4px 4px 0 0;
+  transition: all 0.3s ease;
+  position: relative;
+  min-height: 5px;
+   cursor: pointer;
+  opacity: 0.9;
+}
+
+/* --- S/N CONTAINER --- */
+.sn-container {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+  flex: 1 1 450px;
+  min-width: 380px;
+}
+
+/* --- TABELA S/N (opcional, caso use tabela) --- */
+.sn-container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.sn-container th,
+.sn-container td {
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+  text-align: left;
+}
+
+.barra:hover {
+  opacity: 1;
+  transform: scaleY(1.08); /* cresce um pouquinho */
+  transition: 0.25s ease;
+  background-color: #2f54d8; /* cor mais escura */
+}
+.card-pizza {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 350px;
+  min-height: 250px;
+  margin: 20px;
+  box-sizing: border-box;
+  flex: 1 1 300px;
+}
+
+/* GARANTE CÍRCULO PERFEITO */
+.donut {
+  --size: 150px;       /* tamanho do círculo */
+  --stroke: 20px;      /* espessura */
+  --percent: 75;       /* valor (mude aqui ou inline) */
+  
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: conic-gradient(
+    #e63946 calc(var(--percent) * 1%), 
+    #eee calc(var(--percent) * 1%)
+  );
+  position: relative;
+}
+
+.donut::after {
+  content: "";
+  position: absolute;
+  width: calc(var(--size) - var(--stroke) * 2);
+  height: calc(var(--size) - var(--stroke) * 2);
+  background: white;
+  border-radius: 50%;
+}
+
+.donut .label {
+  position: absolute;
+  z-index: 2;
+  font-size: 22px;
+  font-weight: bold;
+  color: #000;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.titulo-card {
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: 600;
+}
