@@ -1,0 +1,24 @@
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #585f5c;
+  border-bottom: 10px solid #000;
+  padding: 10px 20px;
+}
+
+h1 {
+  font-family: "Press Start 2P", sans-serif;
+  color: #fff;
+  display: flex; /* Ou float: left; para métodos mais antigos */
+  align-items: center; /* Centraliza verticalmente */
+  font-size: 24px; /* Ajuste o tamanho da fonte do H1 */
+}   
+
+.logo-img {
+  width: 160px; /* Largura desejada para o logo */
+  height: 50px; /* Altura desejada para o logo */
+  margin-right: 10px; /* Espaço entre a logo e o texto */
+  
+  
+}
