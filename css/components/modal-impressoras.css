@@ -1,0 +1,105 @@
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  width: 450px;
+  background: #fff;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-content h2 {
+  margin: 0 0 5px;
+}
+
+.modal-content label {
+  font-weight: 600;
+}
+
+.modal-content input,
+.modal-content select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #aaa;
+  margin-bottom: 6px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.modal-buttons button {
+  padding: 8px 14px;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+#cancelAdd {
+  background: #ccc;
+}
+
+#confirmAdd {
+  background: #2f54eb;
+  color: white;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 18px;
+  width: 100%;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-item input,
+.form-item select {
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+}
+
+/* Elemento que ocupa as duas colunas */
+.span2 {
+  grid-column: span 2;
+}
+
+/* verde fosco */
+.status-online {
+  background-color: rgba(0, 255, 0, 0.15);
+}
+
+/* amarelo fosco */
+.status-precaria {
+  background-color: rgba(255, 255, 0, 0.15);
+}
+
+/* vermelho fosco */
+.status-parada {
+  background-color: rgba(255, 0, 0, 0.15);
+}

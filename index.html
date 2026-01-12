@@ -1,119 +1,131 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Controle de Impressoras - GrupoSC</title>
-    <meta name="description" content="Sistema de Controle de Impressoras GrupoSC" />
-    <meta name="author" content="GrupoSC" />
-    
-    <meta property="og:title" content="Controle de Impressoras - GrupoSC" />
-    <meta property="og:description" content="Sistema de Controle de Impressoras GrupoSC" />
-    <meta property="og:type" content="website" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Controle de Impressoras - GrupoSC</title>
+  <meta name="description" content="Sistema de Controle de Impressoras GrupoSC" />
+  <meta name="author" content="GrupoSC" />
+  <meta property="og:title" content="Controle de Impressoras - GrupoSC" />
+  <meta property="og:description" content="Sistema de Controle de Impressoras GrupoSC" />
+  <meta property="og:type" content="website" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Press+Start+2P&display=swap"
-      rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Press+Start+2P&display=swap" rel="stylesheet" />
 
-    <link rel="stylesheet" href="css/reset.css" />
-    <link rel="stylesheet" href="css/index.css" />
-    <link rel="stylesheet" href="css/components/main-title.css">
-    <link rel="stylesheet" href="css/components/main-header.css">
-    <link rel="stylesheet" href="css/components/main-action.css">
-    <link rel="stylesheet" href="css/components/main-section.css">
-    <link rel="stylesheet" href="css/components/dashboard-section.css">
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/components/main-title.css">
+  <link rel="stylesheet" href="css/components/main-header.css">
+  <link rel="stylesheet" href="css/components/main-action.css">
+  <link rel="stylesheet" href="css/components/main-section.css">
+  <link rel="stylesheet" href="css/components/dashboard-section.css">
+  <link rel="stylesheet" href="css/components/chamado-section.css">
+  <link rel="stylesheet" href="css/components/modal-chamado.css">
+  <link rel="stylesheet" href="css/components/impressora-section.css">
+    <link rel="stylesheet" href="css/components/modal-impressoras.css">
 
+</head>
 
-    </head>
-    <body>
-    <header class="main-header">
-      <h1>
-        <img src="img/logo_gruposc.png" alt="Logo da Empresa" class="logo-img">
-        Sistema de Contadores das Impressoras
-      </h1> 
+<body>
+<header class="main-header">
+  <h1>
+    <img src="img/logo_gruposc.png" alt="Logo da Empresa" class="logo-img">
+    Sistema de Contadores das Impressoras
+  </h1>
+  <nav></nav>
+</header>
 
-      <nav>
-        <a class="main-action" href="#dashboard-section" lang="en">DashBoard</a>
-        <a class="main-action" href="#impressoras-section">Impressoras</a>
-        <a class="main-action" href="#tercerizado-section">Chamados</a>
-        <a class="main-action" href="#itsm-section">Tonners</a>
-        
-      </nav>
-    </header>
-    <main>
-    <div>
-     <section class="seletor">
-     <button id="btn_dash" class="btn_dash" aria-controls="dashboard" aria-expanded="false">DashBoard</button>
-     <button id="btn_chamado" class="btn_chamado">Chamados</button>
-     <button id ="btn_tonners" class="btn_tonners">Tonners</button>
-     <button id ="btn_impressoras"class="btn_impressoras">Impressoras</button>
-     </section>
+<main>
 
-    </div>
+  <section class="seletor">
+    <button id="btn_dash" class="btn_dash" aria-controls="dashboard" aria-expanded="false">DashBoard</button>
+    <button id="btn_chamado" class="btn_chamado" aria-controls="chamadoid" aria-expanded="false">Chamados</button>
+    <button id="btn_tonners" class="btn_tonners">Tonners</button>
+    <button id="btn_impressoras" class="btn_impressoras">Impressoras</button>
+  </section>
 
-    <div>
-      <section id="dashboard" class="dashboard-area is-hidden">
-       <div class="total_chamados">
-        <p>Total Histórico de Chamados</p>
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="dashboard-area is-hidden">
 
-       </div>
-       
-        <div class="total_chamados">
-        <p>Média de atendimento</p>
+    <div class="total_chamados"><p>Total Histórico de Chamados</p></div>
+    <div class="total_chamados"><p>Média de atendimento</p></div>
+    <div class="total_chamados"><p>Impressoras Paradas</p></div>
+    <div class="total_chamados"><p>Chamados abertos nos últimos 7 dias</p></div>
+    <div class="total_chamados"><p>Chamados abertos hoje</p></div>
 
-       </div>
-
-        <div class="total_chamados">
-        <p>Impressoras Paradas</p>
-
-       </div>
-
-        <div class="total_chamados">
-        <p>Chamados abertos nos últimos 7 dias</p>
-
-       </div>
-
-        <div class="total_chamados">
-        <p>Chamados abertos hoje</p>
-
-       </div>
-
-        <!-- ADICIONE ESTE GRÁFICO AQUI -->
-  <div class="grafico-container">
-    <h3>Chamados por Mês</h3>
-    <div class="grafico-barras">
-      <div class="barra-wrapper">
-        <div class="barra" style="height: 95%;" data-valor="95"></div>
-        <span class="label">jan/2025</span>
-      </div>
-      <div class="barra-wrapper">
-        <div class="barra" style="height: 100%;" data-valor="100"></div>
-        <span class="label">fev/2025</span>
-      </div>
-      <div class="barra-wrapper">
-        <div class="barra" style="height: 60%;" data-valor="60"></div>
-        <span class="label">mar/2025</span>
-      </div>
-      <div class="barra-wrapper">
-        <div class="barra" style="height: 90%;" data-valor="90"></div>
-        <span class="label">abr/2025</span>
-      </div>
-      <div class="barra-wrapper">
-
+    <div class="grafico-container">
+      <h3>Chamados por Mês</h3>
+      <div class="grafico-barras">
+        <div class="barra-wrapper"><div class="barra" style="height: 95%;" data-valor="95"></div><span class="label">jan/2025</span></div>
+        <div class="barra-wrapper"><div class="barra" style="height: 100%;" data-valor="100"></div><span class="label">fev/2025</span></div>
+        <div class="barra-wrapper"><div class="barra" style="height: 60%;" data-valor="60"></div><span class="label">mar/2025</span></div>
+        <div class="barra-wrapper"><div class="barra" style="height: 90%;" data-valor="90"></div><span class="label">abr/2025</span></div>
       </div>
     </div>
+
+    <div class="sn-container">
+      <h3>S/N Impressoras Paradas no Momento</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>CD</th>
+            <th>Chamado</th>
+            <th>Modelo</th>
+            <th>Dias em aberto</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="card-pizza">
+      <div class="donut" data-percent="0">
+        <span class="label">70%</span>
+      </div>
+      <p class="titulo-card">Disponibilidade Impressoras</p>
+    </div>
+
+  </section>
+
+  <!-- IMPRESSORAS -->
+  <section id="impressora" class="impressora-area is-hidden">
+
+  <div class="impressora-header">
+    <button id="btnAddImpressora">Adicionar Impressoras</button>
+    <button id="btn_export_csv">Exportar CSV</button>
+    <button id="btnEditarImpressoras" class="btn">Editar</button>
+    <button id="btnContadores" class="btn">Contadores</button>
+
   </div>
-  <div class="sn-container">
-     <h3>S/N Impressoras Paradas no Momento</h3>
+
+  <div class="impressoras-container">
+    <h3>Chamados abertos no momento:</h3>
+
     <table>
       <thead>
         <tr>
           <th>CD</th>
-          <th>Chamado</th>
           <th>Modelo</th>
+          <th>Número de Série</th>
+          <th>Nome da impressora</th>
+          <th>Endereço IP</th>
+          <th>Status</th>
+          <th>Localização</th>
+          <th>Responsável</th>
+          <th>Email do Responsável</th>
+          <th>Contador anterior</th>
+          <th>Contador atual</th>
+          <th>Chamado</th>
+          <th>ITSM</th>
+          <th>Dia de abertura</th>
+          <th>Hora de abertura</th>
+          <th>Dia do encerramento</th>
+          <th>Hora do encerramento</th>
+          <th>Dia do atendimento</th>
           <th>Dias em aberto</th>
+          <th>Motivo do chamado</th>
         </tr>
       </thead>
       <tbody>
@@ -121,21 +133,184 @@
       </tbody>
     </table>
   </div>
-  <div class="card-pizza">
-    <div class="donut" data-percent="0">
-        <span class="label">70%</span>
+
+</section>
+
+  <!-- CHAMADOS -->
+  <section id="chamadoid" class="chamado-area is-hidden">
+    <div class="chamado-header">
+      <button id="btn_export_csv_chamados">Exportar CSV</button>
     </div>
-    <p class="titulo-card">Disponibilidade Impressoras</p>
-    
+
+    <div class="chamados">
+      <div class="chamado-container">
+        <h3>Chamados abertos no momento:</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>CD</th>
+              <th>Chamado</th>
+              <th>ITSM</th>
+              <th>Modelo</th>
+              <th>Motivo</th>
+              <th>Dia de abertura</th>
+              <th>Dia do encerramento</th>
+              <th>Dia do atendimento</th>
+              <th>Dias em aberto</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
+</section>
+
+<div id="modalAddImpressora" class="modal hidden">
+  <div class="modal-content">
+    <h2>Adicionar Impressora</h2>
+
+    <form id="formAddImpressora" class="form-grid">
+
+      <div class="form-item">
+        <label>CD:</label>
+        <input type="text" name="cd">
+      </div>
+
+      <div class="form-item">
+        <label>Modelo:</label>
+        <input type="text" name="modelo" required>
+      </div>
+
+      <div class="form-item">
+        <label>Número de Série:</label>
+        <input type="text" name="numSerie">
+      </div>
+
+      <div class="form-item span2">
+        <label>Nome da Impressora:</label>
+        <input type="text" name="nome">
+      </div>
+
+      <div class="form-item">
+        <label>IP:</label>
+        <input type="text" name="ip" required>
+      </div>
+
+      <div class="form-item">
+        <label>Status:</label>
+        <select name="status" required>
+          <option value="online">Online</option>
+          <option value="precaria">Precária</option>
+          <option value="parada">Parada</option>
+        </select>
+      </div>
+
+      <div class="form-item span2">
+        <label>Localização:</label>
+        <input type="text" name="localizacao">
+      </div>
+
+      <div class="form-item">
+        <label>Responsável:</label>
+        <input type="text" name="responsavel">
+      </div>
+
+      <div class="form-item">
+        <label>Email do Responsável:</label>
+        <input type="email" name="emailResp">
+      </div>
+
+      <div class="form-item">
+        <label>Contador Anterior:</label>
+        <input type="number" name="contAnt">
+      </div>
+
+      <div class="form-item">
+        <label>Contador Atual:</label>
+        <input type="number" name="contAtual">
+      </div>
+
+      <div class="form-item">
+        <label>Chamado aberto?</label>
+        <select name="chamado" id="hasChamado" required>
+          <option value="nao">Não</option>
+          <option value="sim">Sim</option>
+        </select>
+      </div>
+
+      <!-- CAMPO QUE ABRE SE TIVER CHAMADO -->
+      <div id="callFields" class="hidden span2">
+
+        <div class="form-item">
+          <label>Número Chamado:</label>
+          <input type="text" name="numChamado">
+        </div>
+
+        <div class="form-item">
+          <label>ITSM:</label>
+          <input type="text" name="itsm">
+        </div>
+
+        <div class="form-item">
+          <label>Dia Abertura:</label>
+          <input type="date" name="diaAbertura">
+        </div>
+
+        <div class="form-item">
+          <label>Hora Abertura:</label>
+          <input type="time" name="horaAbertura">
+        </div>
+
+        <div class="form-item">
+          <label>Dia Encerramento:</label>
+          <input type="date" name="diaEncerramento">
+        </div>
+
+        <div class="form-item">
+          <label>Hora Encerramento:</label>
+          <input type="time" name="horaEncerramento">
+        </div>
+
+        <div class="form-item">
+          <label>Dia Atendimento:</label>
+          <input type="date" name="diaAtendimento">
+        </div>
+
+        <div class="form-item">
+          <label>Dias em aberto:</label>
+          <input type="number" name="diasAberto">
+        </div>
+
+        <div class="form-item span2">
+          <label>Motivo do Chamado:</label>
+          <input type="text" name="motivo">
+        </div>
+
+      </div>
+
+      <div class="modal-buttons span2">
+        <button type="button" id="cancelAdd">Cancelar</button>
+        <button type="submit" id="confirmAdd">Adicionar</button>
+      </div>
+
+    </form>
+  </div>
 </div>
-      </section>
-    </div>
+
 
 </main>
-<footer>
 
+<footer>
 </footer>
 
-  <script src="js/script.js"></script>
+<script src="js/script.js"></script>
 </body>
-</html>    
+</html>

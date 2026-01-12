@@ -1,0 +1,83 @@
+.impressora-area {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: space-around;
+  padding: 20px;
+}
+.impressora-header {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.impressora-header button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #2f54eb;
+  color: white;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.impressora-header button:hover {
+  background: #1d3bbd;
+}
+
+
+.impressora-area.is-hidden {
+  display: none; /* ADICIONE ESTA LINHA */
+}
+
+/* Mesma correção para dashboard-area */
+.impressora-area {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: space-around;
+  padding: 20px;
+}
+
+.impressora-area.is-hidden {
+  display: none; /* ADICIONE ESTA LINHA */
+
+  
+}
+.impressoras-container {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+  width: 100%;          /* 👈 ocupa largura total */
+  overflow-x: auto;     /* 👈 permite scroll horizontal se precisar */
+  box-sizing: border-box;
+}
+
+
+.impressoras-container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.impressoras-container th,
+.impressoras-container td {
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+  text-align: left;
+}
+
+.barra:hover {
+  opacity: 1;
+  transform: scaleY(1.08); /* cresce um pouquinho */
+  transition: 0.25s ease;
+  background-color: #2f54d8; /* cor mais escura */
+}

@@ -1,79 +1,41 @@
-.seletor{
- display: flex;
-justify-content: center;
-align-items: center;
-gap: 40px
-
+.seletor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  background-color: rgb(30, 44, 148);
+  padding: 0;
+  border-bottom: 1px solid #ddd;
 }
 
-.btn_dash{
-
-all: unset;
-cursor: pointer;
-background-color: rgb(78, 78, 175);
-padding: 5px;
-border: solid 3px black;
-color:white;
-margin-top: 10px;
-border-radius: 5px;
+.btn_dash,
+.btn_chamado,
+.btn_tonners,
+.btn_impressoras {
+  all: unset;
+  cursor: pointer;
+  background-color: transparent;
+  padding: 15px 30px;
+  color: #f4efef;
+  font-size: 14px;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
 }
 
-.btn_chamado{
-    
-all: unset;
-cursor: pointer;
-background-color: rgb(78, 78, 175);
-padding: 5px;
-border: solid 3px black;
-color:white;
-margin-top: 10px;
-border-radius: 5px;
+.btn_dash:hover,
+.btn_chamado:hover,
+.btn_tonners:hover,
+.btn_impressoras:hover {
+  color: #333;
+  background-color: #483ab0;
 }
 
-
-.btn_tonners{
-    
-all: unset;
-cursor: pointer;
-background-color: rgb(78, 78, 175);
-padding: 5px;
-border: solid 3px black;
-color:white;
-margin-top: 10px;
-border-radius: 5px;
-}
-.btn_impressoras{
-    
-all: unset;
-cursor: pointer;
-background-color: rgb(78, 78, 175);
-padding: 5px;
-border: solid 3px black;
-color:white;
-margin-top: 10px;
-border-radius: 5px;
-}
-
-.btn_dash:hover{
- transition: 0,3s;
- background-color: rgb(21, 21, 45);
-
-}
-
-.btn_chamado:hover{
- transition: 0,3s;
- background-color: rgb(21, 21, 45);
-
-}
-
-.btn_tonners:hover{
- transition: 0,3s;
- background-color: rgb(21, 21, 45);
-
-}
-
-.btn_impressoras:hover{
- transition: 0,3s;
- background-color: rgb(21, 21, 45);
-
+.btn_dash.active,
+.btn_chamado.active,
+.btn_tonners.active,
+.btn_impressoras.active {
+  color: #4c3eb7;
+  font-weight: 600;
+  border-bottom: 3px solid rgb(78, 78, 175);
+  background-color: rgb(16, 16, 17);
 }

@@ -1,0 +1,82 @@
+.chamado-area {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: space-around;
+  padding: 20px;
+}
+.chamado-header {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.chamado-header button {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #2f54eb;
+  color: white;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.chamado-header button:hover {
+  background: #1d3bbd;
+}
+
+
+.chamado-area.is-hidden {
+  display: none; /* ADICIONE ESTA LINHA */
+}
+
+/* Mesma correção para dashboard-area */
+.dashboard-area {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: space-around;
+  padding: 20px;
+}
+
+.dashboard-area.is-hidden {
+  display: none; /* ADICIONE ESTA LINHA */
+
+  
+}
+.chamado-container {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+  flex: 1 1 450px;
+  min-width: 380px;
+}
+
+
+.chamado-container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.chamado-container th,
+.chamado-container td {
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+  text-align: left;
+}
+
+.barra:hover {
+  opacity: 1;
+  transform: scaleY(1.08); /* cresce um pouquinho */
+  transition: 0.25s ease;
+  background-color: #2f54d8; /* cor mais escura */
+}
