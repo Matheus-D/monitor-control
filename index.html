@@ -24,8 +24,7 @@
   <link rel="stylesheet" href="css/components/chamado-section.css">
   <link rel="stylesheet" href="css/components/modal-chamado.css">
   <link rel="stylesheet" href="css/components/impressora-section.css">
-    <link rel="stylesheet" href="css/components/modal-impressoras.css">
-
+  <link rel="stylesheet" href="css/components/modal-impressoras.css">
 </head>
 
 <body>
@@ -97,13 +96,12 @@
     <button id="btn_export_csv">Exportar CSV</button>
     <button id="btnEditarImpressoras" class="btn">Editar</button>
     <button id="btnContadores" class="btn">Contadores</button>
-
   </div>
 
   <div class="impressoras-container">
-    <h3>Chamados abertos no momento:</h3>
+    <h3>Lista de Impressoras:</h3>
 
-    <table>
+    <table id="printersTable">
       <thead>
         <tr>
           <th>CD</th>
@@ -117,20 +115,10 @@
           <th>Email do Responsável</th>
           <th>Contador anterior</th>
           <th>Contador atual</th>
-          <th>Chamado</th>
-          <th>ITSM</th>
-          <th>Dia de abertura</th>
-          <th>Hora de abertura</th>
-          <th>Dia do encerramento</th>
-          <th>Hora do encerramento</th>
-          <th>Dia do atendimento</th>
-          <th>Dias em aberto</th>
-          <th>Motivo do chamado</th>
+          <th colspan="9">Informações de Chamado</th>
         </tr>
       </thead>
-      <tbody>
-        <!-- futuro conteúdo -->
-      </tbody>
+      <tbody></tbody>
     </table>
   </div>
 
@@ -145,7 +133,7 @@
     <div class="chamados">
       <div class="chamado-container">
         <h3>Chamados abertos no momento:</h3>
-        <table>
+        <table id="chamadosTable">
           <thead>
             <tr>
               <th>CD</th>
@@ -164,15 +152,9 @@
       </div>
     </div>
 
-
-
-
-
-
-
-
 </section>
 
+<!-- MODAL ADICIONAR/EDITAR IMPRESSORA -->
 <div id="modalAddImpressora" class="modal hidden">
   <div class="modal-content">
     <h2>Adicionar Impressora</h2>
@@ -241,7 +223,7 @@
       <div class="form-item">
         <label>Chamado aberto?</label>
         <select name="chamado" id="hasChamado" required>
-          <option value="nao">Não</option>
+          <option value="nao" selected>Não</option>
           <option value="sim">Sim</option>
         </select>
       </div>
@@ -297,6 +279,7 @@
       </div>
 
       <div class="modal-buttons span2">
+        <button type="button" id="btnEncerrarChamado" class="hidden">Encerrar Chamado</button>
         <button type="button" id="cancelAdd">Cancelar</button>
         <button type="submit" id="confirmAdd">Adicionar</button>
       </div>
@@ -305,11 +288,38 @@
   </div>
 </div>
 
+<!-- MODAL CONTADORES -->
+<div id="modalContadores" class="modal hidden">
+  <div class="modal-content">
+    <h2>Relatório de Contadores</h2>
+    
+    <div class="contadores-container">
+      <table id="contadoresTable">
+        <thead>
+          <tr>
+            <th>CD</th>
+            <th>Modelo</th>
+            <th>Nome</th>
+            <th>Contador Anterior</th>
+            <th>Contador Atual</th>
+            <th>Diferença</th>
+            <th>Média por Dia</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="modal-buttons">
+      <button type="button" id="exportContadores">Exportar CSV</button>
+      <button type="button" id="cancelContadores">Fechar</button>
+    </div>
+  </div>
+</div>
 
 </main>
 
-<footer>
-</footer>
+<footer></footer>
 
 <script src="js/script.js"></script>
 </body>

@@ -1,6 +1,6 @@
-// ========================================
-//   CONTROLE DAS ABAS
-// ========================================
+// ===============================
+// CONTROLE DAS ABAS
+// ===============================
 
 const dashboardArea = document.getElementById("dashboard");
 const chamadoArea = document.getElementById("chamadoid");
@@ -25,134 +25,364 @@ document.getElementById("btn_impressoras").addEventListener("click", () => {
 });
 
 document.getElementById("btn_tonners").addEventListener("click", () => {
-  // Função futura
   alert("Tela de Tonners ainda não implementada.");
 });
 
-// ========================================
-//   CONTROLE DO MODAL DE IMPRESSORAS
-// ========================================
+// ===============================
+// ELEMENTOS GERAIS
+// ===============================
 
-const modalAdd = document.getElementById("modalAddImpressora");
-const btnAddImpressora = document.getElementById("btnAddImpressora");
-const btnCancelAdd = document.getElementById("cancelAdd");
-
-btnAddImpressora.addEventListener("click", () => {
-
-  // Ativar aba impressoras antes de abrir modal
-  dashboardArea.classList.add("is-hidden");
-  chamadoArea.classList.add("is-hidden");
-  impressoraArea.classList.remove("is-hidden");
-
-  modalAdd.classList.remove("hidden");
-});
-
-btnCancelAdd.addEventListener("click", () => {
-  modalAdd.classList.add("hidden");
-});
-
-// ========================================
-//   CAMPOS EXTRAS DO CHAMADO
-// ========================================
-
-const hasChamado = document.getElementById("hasChamado");
+const modal = document.getElementById("modalAddImpressora");
+const modalContadores = document.getElementById("modalContadores");
+const form = document.getElementById("formAddImpressora");
 const callFields = document.getElementById("callFields");
+const hasChamado = document.getElementById("hasChamado");
+const btnAdd = document.getElementById("btnAddImpressora");
+const btnCancel = document.getElementById("cancelAdd");
+const btnEncerrar = document.getElementById("btnEncerrarChamado");
+const btnEditarImpressoras = document.getElementById("btnEditarImpressoras");
+const btnContadores = document.getElementById("btnContadores");
+const btnCancelContadores = document.getElementById("cancelContadores");
+const btnExportContadores = document.getElementById("exportContadores");
+const printersTable = document.querySelector("#printersTable tbody");
+const chamadosTable = document.querySelector("#chamadosTable tbody");
+const contadoresTableBody = document.querySelector("#contadoresTable tbody");
+
+let editingIndex = null; // se null = add, se number = editar
+let modoEdicao = false; // controla se está no modo de edição
+let printers = [];
+let chamados = [];
+
+// ===============================
+// INICIALIZAÇÃO
+// ===============================
+
+window.addEventListener("DOMContentLoaded", () => {
+  dashboardArea.classList.remove("is-hidden");
+  renderPrintersTable();
+  syncChamados();
+});
+
+// ===============================
+// MOSTRAR CAMPO DE CHAMADO
+// ===============================
 
 hasChamado.addEventListener("change", () => {
   if (hasChamado.value === "sim") {
     callFields.classList.remove("hidden");
   } else {
     callFields.classList.add("hidden");
+    const inputs = callFields.querySelectorAll("input");
+    inputs.forEach(input => input.value = "");
   }
 });
 
-// ========================================
-//   SALVAR IMPRESSORA NA TABELA CORRETA
-// ========================================
+// ===============================
+// BOTÃO ADICIONAR IMPRESSORA
+// ===============================
 
-const formAddImpressora = document.getElementById("formAddImpressora");
-
-formAddImpressora.addEventListener("submit", (e) => {
-  e.preventDefault();
-
-  const formData = new FormData(formAddImpressora);
-  const dados = Object.fromEntries(formData.entries());
-
-  const tbody = document.querySelector("#impressora tbody");
-
-  const tr = document.createElement("tr");
-
-  tr.innerHTML = `
-    <td>${dados.cd ?? "-"}</td>
-    <td>${dados.modelo}</td>
-    <td>${dados.serial ?? "-"}</td>
-    <td>${dados.nome ?? "-"}</td>
-    <td>${dados.ip}</td>
-    <td>${dados.status}</td>
-    <td>${dados.endereco}</td>
-    <td>${dados.responsavel ?? "-"}</td>
-    <td>${dados.emailResp ?? "-"}</td>
-    <td>${dados.contAnt ?? "-"}</td>
-    <td>${dados.contAtual ?? "-"}</td>
-    <td>${dados.chamado === "sim" ? dados.numChamado : "Não"}</td>
-    <td>${dados.itsm ?? "-"}</td>
-    <td>${dados.chamado === "sim" ? dados.dataAbertura : "-"}</td>
-    <td>-</td>
-    <td>-</td>
-    <td>-</td>
-    <td>-</td>
-    <td>${dados.chamado === "sim" ? dados.motivo : "-"}</td>
-  `;
-
-  tbody.appendChild(tr);
-
-  // Fecha modal e limpa o form
-  modalAdd.classList.add("hidden");
-  formAddImpressora.reset();
+btnAdd.addEventListener("click", () => {
+  form.reset();
+  editingIndex = null;
+  btnEncerrar.classList.add("hidden");
   callFields.classList.add("hidden");
-});
-document.getElementById("hasChamado").addEventListener("change", e => {
-  const callFields = document.getElementById("callFields");
-  callFields.classList.toggle("hidden", e.target.value === "nao");
+  hasChamado.value = "nao";
+  modal.classList.remove("hidden");
 });
 
-document.getElementById("formAddImpressora").addEventListener("submit", e => {
+// ===============================
+// BOTÃO CANCELAR MODAL
+// ===============================
+
+btnCancel.addEventListener("click", () => {
+  modal.classList.add("hidden");
+});
+
+// ===============================
+// BOTÃO EDITAR IMPRESSORAS
+// ===============================
+
+btnEditarImpressoras.addEventListener("click", () => {
+  modoEdicao = !modoEdicao;
+
+  if (modoEdicao) {
+    btnEditarImpressoras.textContent = "Cancelar Edição";
+    btnEditarImpressoras.style.backgroundColor = "#e74c3c";
+    alert("Modo de edição ativado. Clique em uma linha para editar.");
+  } else {
+    btnEditarImpressoras.textContent = "Editar";
+    btnEditarImpressoras.style.backgroundColor = "";
+  }
+
+  renderPrintersTable(); // Re-renderiza a tabela com os listeners corretos
+});
+
+// ===============================
+// BOTÃO CONTADORES
+// ===============================
+
+btnContadores.addEventListener("click", () => {
+  if (printers.length === 0) {
+    alert("Não há impressoras cadastradas.");
+    return;
+  }
+  renderContadoresTable();
+  modalContadores.classList.remove("hidden");
+});
+
+btnCancelContadores.addEventListener("click", () => {
+  modalContadores.classList.add("hidden");
+});
+
+// ===============================
+// RENDER TABELA CONTADORES
+// ===============================
+
+function renderContadoresTable() {
+  contadoresTableBody.innerHTML = "";
+  printers.forEach((p) => {
+    const contAnt = parseFloat(p.contAnt) || 0;
+    const contAtual = parseFloat(p.contAtual) || 0;
+    const diferenca = contAtual - contAnt;
+
+    let mediaPorDia = "-";
+    if (p.diaAbertura && p.diaAbertura !== "-") {
+      const dataInicio = new Date(p.diaAbertura);
+      const dataFim = new Date();
+      const diasDecorridos = Math.ceil((dataFim - dataInicio) / (1000 * 60 * 60 * 24));
+
+      if (diasDecorridos > 0 && diferenca > 0) {
+        mediaPorDia = (diferenca / diasDecorridos).toFixed(2);
+      }
+    }
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${p.cd}</td>
+      <td>${p.modelo}</td>
+      <td>${p.nome}</td>
+      <td>${contAnt}</td>
+      <td>${contAtual}</td>
+      <td>${diferenca}</td>
+      <td>${mediaPorDia}</td>
+    `;
+    contadoresTableBody.appendChild(tr);
+  });
+}
+
+// ===============================
+// EXPORTAR CONTADORES CSV
+// ===============================
+
+btnExportContadores.addEventListener("click", () => {
+  if (printers.length === 0) {
+    alert("Não há dados para exportar.");
+    return;
+  }
+
+  const headers = ["CD", "Modelo", "Nome", "Contador Anterior", "Contador Atual", "Diferença", "Média por Dia"];
+  let csv = headers.join(",") + "\n";
+
+  printers.forEach(p => {
+    const contAnt = parseFloat(p.contAnt) || 0;
+    const contAtual = parseFloat(p.contAtual) || 0;
+    const diferenca = contAtual - contAnt;
+
+    let mediaPorDia = "-";
+    if (p.diaAbertura && p.diaAbertura !== "-") {
+      const dataInicio = new Date(p.diaAbertura);
+      const dataFim = new Date();
+      const diasDecorridos = Math.ceil((dataFim - dataInicio) / (1000 * 60 * 60 * 24));
+      if (diasDecorridos > 0 && diferenca > 0) mediaPorDia = (diferenca / diasDecorridos).toFixed(2);
+    }
+
+    const row = [p.cd, p.modelo, p.nome, contAnt, contAtual, diferenca, mediaPorDia].map(val => `"${val}"`);
+    csv += row.join(",") + "\n";
+  });
+
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `contadores_${new Date().toISOString().split("T")[0]}.csv`;
+  link.click();
+});
+
+// ===============================
+// CALCULAR DIAS ABERTOS
+// ===============================
+
+function calcDias(diaAbertura, diaEncerramento) {
+  if (!diaAbertura) return "-";
+  const ini = new Date(diaAbertura);
+  const fim = diaEncerramento ? new Date(diaEncerramento) : new Date();
+  const diff = Math.ceil((fim - ini) / (1000 * 60 * 60 * 24));
+  return diff;
+}
+
+// ===============================
+// SALVAR IMPRESSORA
+// ===============================
+
+form.addEventListener("submit", (e) => {
   e.preventDefault();
+  const data = Object.fromEntries(new FormData(form).entries());
 
-  const data = Object.fromEntries(new FormData(e.target).entries());
+  const registro = {
+    cd: data.cd || "-",
+    modelo: data.modelo,
+    numSerie: data.numSerie || "-",
+    nome: data.nome || "-",
+    ip: data.ip,
+    status: data.status,
+    localizacao: data.localizacao || "-",
+    responsavel: data.responsavel || "-",
+    emailResp: data.emailResp || "-",
+    contAnt: data.contAnt || "-",
+    contAtual: data.contAtual || "-",
+    chamado: data.chamado,
+    numChamado: data.numChamado || "-",
+    itsm: data.itsm || "-",
+    diaAbertura: data.diaAbertura || "-",
+    horaAbertura: data.horaAbertura || "-",
+    diaEncerramento: data.diaEncerramento || "-",
+    horaEncerramento: data.horaEncerramento || "-",
+    diaAtendimento: data.diaAtendimento || "-",
+    diasAberto: data.diaAbertura ? calcDias(data.diaAbertura, data.diaEncerramento) : "-",
+    motivo: data.motivo || "-"
+  };
 
-  const tbody = document.querySelector("#impressora tbody");
+  if (editingIndex === null) {
+    printers.push(registro);
+  } else {
+    printers[editingIndex] = registro;
+  }
 
-  const tr = document.createElement("tr");
-  tr.classList.add(`status-${data.status}`); // para aplicar cor fosca depois
+  renderPrintersTable();
+  syncChamados();
+  modal.classList.add("hidden");
 
-  tr.innerHTML = `
-    <td>${data.cd || "-"}</td>
-    <td>${data.modelo}</td>
-    <td>${data.numSerie || "-"}</td>
-    <td>${data.nome || "-"}</td>
-    <td>${data.ip}</td>
-    <td>${data.status}</td>
-    <td>${data.localizacao || "-"}</td>
-    <td>${data.responsavel || "-"}</td>
-    <td>${data.emailResp || "-"}</td>
-    <td>${data.contAnt || "-"}</td>
-    <td>${data.contAtual || "-"}</td>
-    <td>${data.chamado === "sim" ? data.numChamado : "Não"}</td>
-    <td>${data.itsm || "-"}</td>
-    <td>${data.diaAbertura || "-"}</td>
-    <td>${data.horaAbertura || "-"}</td>
-    <td>${data.diaEncerramento || "-"}</td>
-    <td>${data.horaEncerramento || "-"}</td>
-    <td>${data.diaAtendimento || "-"}</td>
-    <td>${data.diasAberto || "-"}</td>
-    <td>${data.motivo || "-"}</td>
-  `;
+  // Desativa modo de edição após salvar
+  if (modoEdicao) {
+    modoEdicao = false;
+    btnEditarImpressoras.textContent = "Editar";
+    btnEditarImpressoras.style.backgroundColor = "";
+  }
+});
 
-  tbody.appendChild(tr);
+// ===============================
+// RENDER TABELA IMPRESSORAS
+// ===============================
 
-  // fechar modal e resetar
-  document.getElementById("modalAddImpressora").classList.add("hidden");
-  document.getElementById("callFields").classList.add("hidden");
-  e.target.reset();
+function renderPrintersTable() {
+  printersTable.innerHTML = "";
+
+  printers.forEach((p, index) => {
+    const chamadoInfo = p.chamado === "sim" ? `
+      <td>${p.numChamado}</td>
+      <td>${p.itsm}</td>
+      <td>${p.diaAbertura}</td>
+      <td>${p.horaAbertura}</td>
+      <td>${p.diaEncerramento}</td>
+      <td>${p.horaEncerramento}</td>
+      <td>${p.diaAtendimento}</td>
+      <td>${p.diasAberto}</td>
+      <td>${p.motivo}</td>
+    ` : `<td colspan="9">Não</td>`;
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${p.cd}</td>
+      <td>${p.modelo}</td>
+      <td>${p.numSerie}</td>
+      <td>${p.nome}</td>
+      <td>${p.ip}</td>
+      <td>${p.status}</td>
+      <td>${p.localizacao}</td>
+      <td>${p.responsavel}</td>
+      <td>${p.emailResp}</td>
+      <td>${p.contAnt}</td>
+      <td>${p.contAtual}</td>
+      ${chamadoInfo}
+    `;
+
+    // Listener sempre presente, só abre se modoEdicao
+    tr.style.cursor = "pointer";
+    tr.addEventListener("click", () => {
+      if (modoEdicao) abrirEdicao(index);
+    });
+
+    printersTable.appendChild(tr);
+  });
+}
+
+// ===============================
+// SINCRONIZAR CHAMADOS
+// ===============================
+
+function syncChamados() {
+  chamados = printers.filter(p => p.chamado === "sim");
+  renderChamadosTable();
+}
+
+function renderChamadosTable() {
+  chamadosTable.innerHTML = "";
+  chamados.forEach((p) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${p.cd}</td>
+      <td>${p.numChamado}</td>
+      <td>${p.itsm}</td>
+      <td>${p.modelo}</td>
+      <td>${p.motivo}</td>
+      <td>${p.diaAbertura}</td>
+      <td>${p.diaEncerramento}</td>
+      <td>${p.diaAtendimento}</td>
+      <td>${p.diasAberto}</td>
+    `;
+    chamadosTable.appendChild(tr);
+  });
+}
+
+// ===============================
+// ABRIR PARA EDITAR
+// ===============================
+
+function abrirEdicao(index) {
+  if (!modoEdicao) return;
+
+  const p = printers[index];
+  editingIndex = index;
+
+  for (let key in p) {
+    if (form[key]) form[key].value = p[key] === "-" ? "" : p[key];
+  }
+
+  if (p.chamado === "sim") {
+    hasChamado.value = "sim";
+    callFields.classList.remove("hidden");
+    btnEncerrar.classList.remove("hidden");
+  } else {
+    hasChamado.value = "nao";
+    callFields.classList.add("hidden");
+    btnEncerrar.classList.add("hidden");
+  }
+
+  modal.classList.remove("hidden");
+}
+
+// ===============================
+// ENCERRAR CHAMADO
+// ===============================
+
+btnEncerrar.addEventListener("click", () => {
+  if (editingIndex === null) return;
+
+  const hoje = new Date();
+  const dia = hoje.toISOString().split("T")[0];
+
+  form.diaEncerramento.value = dia;
+  form.horaEncerramento.value = hoje.toTimeString().slice(0, 5);
+
+  const diasAbertos = calcDias(printers[editingIndex].diaAbertura, dia);
+  form.diasAberto.value = diasAbertos;
 });
