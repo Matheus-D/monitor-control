@@ -1,29 +1,66 @@
 .modal {
-  display: flex; /* SIM, pode usar flex! */
-}
-.modal.hidden {
-  display: none;
-}
-
-
-
-.modal {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.55);
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
   justify-content: center;
   align-items: center;
+  padding: 20px;
   z-index: 9999;
-  padding: 20px; /* evita corte */
+}
+
+.modal.hidden {
+  display: none !important;
 }
 
 .modal-content {
   background: #fff;
-  width: 900px;         /* você pode ajustar */
-  max-height: 90vh;     /* LIMITE de altura */
-  overflow-y: auto;     /* SCROLL INTERNO */
+  width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
   border-radius: 8px;
   padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 20px;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-item input,
+.form-item select {
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.span2 {
+  grid-column: span 2;
+}
+
+.call-fields {
+  background: #f7f7f7;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  margin-top: 8px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
 }
 
 .status-online {
